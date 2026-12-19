@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cronograma · Perito PCERJ + CFO CBMERJ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--grid:#d9e1e8;--card:#fff;--ink:#14222e;--mut:#5b6b78;--line:#cdd7df;--pc:#1d4e89;--cb:#b8321f;--cm:#3d4a55;--sm:#9a6a05;--ok:#2e7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#10171d;--grid:#1a252e;--card:#17212a;--ink:#e6edf2;--mut:#93a4b1;--line:#2c3b47;--pc:#6aa5e8;--cb:#f08a77;--cm:#aab7c2;--sm:#e0b44f;--ok:#6cc58d}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.5rem,4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;max-width:62ch}
+nav{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:18px}
+nav button{background:none;border:0;padding:10px 14px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pc);outline-offset:2px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:12px}
+.blk{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border-left:6px solid var(--cm);background:var(--card);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 14px;margin-bottom:8px;border-radius:0 6px 6px 0}
+.blk.now{box-shadow:0 0 0 3px var(--ink)}
+.blk.done{opacity:.55}.blk.done .nm{text-decoration:line-through}
+.blk .tm{font-weight:800;font-variant-numeric:tabular-nums;min-width:96px}
+.nm{font-weight:700}.ds{font-size:.86rem;color:var(--mut)}
+.blk input{width:24px;height:24px;accent-color:var(--ok)}
+.P{border-color:var(--pc)}.C{border-color:var(--cb)}.X{border-color:var(--cm)}.S{border-color:var(--sm)}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:99px;border:1.5px solid currentColor;margin-right:6px}
+.tag.P{color:var(--pc)}.tag.C{color:var(--cb)}.tag.X{color:var(--cm)}.tag.S{color:var(--sm)}
+.wk{overflow-x:auto}
+table{border-collapse:collapse;min-width:760px;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;font-size:.84rem;vertical-align:top;text-align:left}
+th{background:var(--bg)}td.P{border-left:5px solid var(--pc)}td.C{border-left:5px solid var(--cb)}td.X{border-left:5px solid var(--cm)}td.S{border-left:5px solid var(--sm)}
+tr.hoje td,th.hoje{background:color-mix(in srgb,var(--sm) 14%,var(--card))}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+h2{font-size:1.15rem;margin:18px 0 8px}
+ul{margin:6px 0 0;padding-left:18px}li{margin:2px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.9rem}
+.bar i{display:block;height:16px;border-radius:2px;background:var(--pc)}.bar.C i{background:var(--cb)}
+.bar span:last-child{text-align:right;font-weight:700}
+.note{font-size:.85rem;color:var(--mut);border-left:4px solid var(--sm);padding:6px 10px;background:var(--card);margin:10px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;cursor:pointer;margin:6px 8px 0 0}
+.btn.o{background:none;color:var(--ink)}
+#banner{display:none;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px;margin-bottom:12px;font-weight:700}
+a{color:var(--pc)}
+@media(max-width:560px){.bar{grid-template-columns:96px 1fr 38px}.blk{grid-template-columns:auto 1fr}.blk .tm{grid-column:1/3}}
+
+main{max-width:1040px}
+.hero{background:var(--ink);color:var(--bg);border-radius:12px;padding:24px;margin:8px 0 14px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end}
+.hero h1{margin:0;color:var(--bg);font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.02}
+.hero p{margin:8px 0 0;opacity:.75;font-size:.95rem}
+.ring{min-width:170px;text-align:right}.ring b{display:block;font-size:2.2rem;font-weight:800;line-height:1}.ring span{font-size:.85rem;opacity:.75}
+.meter{height:8px;background:rgba(127,127,127,.4);border-radius:9px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);padding:8px 0;border:0;margin-bottom:10px}
+nav button{border:1.5px solid var(--line);border-radius:99px;background:var(--card);margin:0;padding:8px 16px}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:2px 0 4px}
+.chip{font:inherit;font-weight:700;padding:8px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.chip.on{background:var(--sm);border-color:var(--sm);color:#fff}
+h2{font-size:1.3rem;letter-spacing:-.01em}
+.blk{grid-template-columns:96px 1fr auto;padding:14px 16px;border-left-width:8px;border-radius:10px;gap:16px}
+.blk .tm{font-size:1.15rem;line-height:1.15}.blk .tm small{display:block;font-weight:500;color:var(--mut);font-size:.78rem;margin-top:2px}
+.nm{font-size:1.08rem}
+.blk.now{box-shadow:0 0 0 3px var(--sm);background:color-mix(in srgb,var(--sm) 10%,var(--card))}
+.blk input{width:28px;height:28px}
+td{padding:9px 10px;font-weight:600}
+td.P{background:color-mix(in srgb,var(--pc) 12%,var(--card))}td.C{background:color-mix(in srgb,var(--cb) 12%,var(--card))}td.X{background:color-mix(in srgb,var(--cm) 12%,var(--card))}td.S{background:color-mix(in srgb,var(--sm) 16%,var(--card))}
+tr.hoje td,th.hoje{box-shadow:inset 0 0 0 2px var(--sm)}
+.card{border-radius:10px;padding:18px}
+@media(max-width:560px){.hero{grid-template-columns:1fr;padding:18px}.ring{text-align:left}.blk{grid-template-columns:76px 1fr auto;gap:10px}.blk .tm{grid-column:auto}}
+
+body{background-image:none}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--ink);color:var(--bg);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:4px 10px 20px}.brand b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}.brand span{font-size:.78rem;opacity:.6}
+aside nav{display:flex;flex-direction:column;gap:3px;position:static;background:none;padding:0;margin:0}
+aside nav button{display:flex;gap:12px;align-items:center;border:0;border-radius:8px;background:none;color:inherit;opacity:.72;padding:11px 12px;text-align:left;margin:0;font-weight:600;transition:background .15s,opacity .15s}
+aside nav button i{font-style:normal;width:20px;text-align:center}
+aside nav button:hover{opacity:1;background:rgba(127,127,127,.2)}
+aside nav button[aria-selected=true]{opacity:1;background:var(--bg);color:var(--ink)}
+main{max-width:1000px;width:100%;margin:0;padding:26px clamp(14px,3vw,34px) 60px}
+main>section:not([hidden]){animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{margin:0 0 4px}
+.top{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:14px 0}
+.pring{position:relative;width:150px;height:150px}.pring svg,.fring svg{transform:rotate(-90deg);width:100%;height:100%}
+.tr{fill:none;stroke:var(--line);stroke-width:9}.fg{fill:none;stroke:var(--ok);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.pring>div,.fring>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pring b{font-size:2rem;font-weight:800;line-height:1}.pring small,.fring small{color:var(--mut)}
+.now-card{background:var(--ink);color:var(--bg);border-radius:14px;padding:20px 22px}
+.now-card b{display:block;font-size:1.5rem;margin:8px 0 2px;line-height:1.15}.now-card small{opacity:.7}
+.now-card .cd{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:10px}
+.now-card .tag{color:var(--bg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1}.stat span{font-size:.82rem;color:var(--mut)}
+.chart{display:flex;gap:10px;align-items:flex-end;height:150px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 10px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:.78rem;color:var(--mut)}
+.col i{display:block;width:100%;max-width:44px;height:var(--h);min-height:4px;background:var(--pc);border-radius:6px 6px 2px 2px;animation:grow .7s cubic-bezier(.2,.8,.2,1)}
+.col.hj i{background:var(--sm)}.col em{font-style:normal;font-weight:700;color:var(--ink)}
+@keyframes grow{from{height:4px}}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:2px 0 8px}
+.chip{font:inherit;font-weight:700;padding:8px 14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blk{grid-template-columns:96px 1fr auto;padding:14px 16px;border-left-width:8px;border-radius:12px;gap:16px;transition:transform .15s}
+.blk:hover{transform:translateX(3px)}
+.blk .tm{font-size:1.15rem;line-height:1.15}.blk .tm small{display:block;font-weight:500;color:var(--mut);font-size:.78rem;margin-top:2px}
+.blk.now{box-shadow:0 0 0 3px var(--sm);background:color-mix(in srgb,var(--sm) 10%,var(--card))}
+.blk input{width:28px;height:28px}
+td.P{background:color-mix(in srgb,var(--pc) 12%,var(--card))}td.C{background:color-mix(in srgb,var(--cb) 12%,var(--card))}td.X{background:color-mix(in srgb,var(--cm) 12%,var(--card))}td.S{background:color-mix(in srgb,var(--sm) 16%,var(--card))}
+tr.hoje td,th.hoje{box-shadow:inset 0 0 0 2px var(--sm)}td{font-weight:600;padding:9px 10px}
+.card{border-radius:12px;padding:18px}
+.foco{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.fring{position:relative;width:240px;height:240px}.fring b{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.fring .fg{stroke:var(--pc)}.fring.pausa .fg{stroke:var(--ok)}
+.bar i{transition:width .8s}
+@media(max-width:760px){
+.app{grid-template-columns:1fr}
+aside{position:fixed;inset:auto 0 0 0;height:auto;z-index:20;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line)}
+.brand{display:none}aside nav{flex-direction:row;overflow-x:auto;gap:2px}
+aside nav button{flex-direction:column;gap:2px;padding:7px 12px;font-size:.7rem;min-width:70px;align-items:center;text-align:center}
+main{padding-bottom:96px}.top,.foco{grid-template-columns:1fr;justify-items:center}.now-card{width:100%}.fring{width:210px;height:210px}
+.blk{grid-template-columns:76px 1fr auto;gap:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app"><aside><div class="brand"><b>Perito + CFO</b><span>PCERJ · CBMERJ</span></div>
+<nav role="tablist" id="tabs">
+<button role="tab" data-t="painel" aria-selected="true"><i>◧</i><span>Painel</span></button>
+<button role="tab" data-t="hoje" aria-selected="false"><i>◷</i><span>Hoje</span></button>
+<button role="tab" data-t="semana" aria-selected="false"><i>▦</i><span>Cronograma</span></button>
+<button role="tab" data-t="foco" aria-selected="false"><i>◉</i><span>Foco</span></button>
+<button role="tab" data-t="stats" aria-selected="false"><i>▲</i><span>Estatísticas</span></button>
+<button role="tab" data-t="materias" aria-selected="false"><i>☰</i><span>Matérias</span></button>
+<button role="tab" data-t="cobradas" aria-selected="false"><i>★</i><span>Mais cobradas</span></button>
+<button role="tab" data-t="alertas" aria-selected="false"><i>♪</i><span>Alertas</span></button>
+</nav></aside>
+<main>
+
+<div id="banner" role="status"></div>
+
+
+<section id="painel"></section>
+<section id="foco" hidden>
+<h2>Foco</h2>
+<div class="foco"><div class="fring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="54"/><circle id="fr" class="fg" cx="60" cy="60" r="54"/></svg><div><b id="ft">50:00</b><small id="ff">foco</small></div></div>
+<div><p class="ds" id="fb">Escolha o ritmo e comece. Ao terminar um foco, o bloco atual é marcado como concluído.</p>
+<div class="chips"><button class="chip on" data-p="50,10">50 / 10</button><button class="chip" data-p="25,5">25 / 5</button></div>
+<button class="btn" id="fgo">Iniciar</button><button class="btn o" id="frs">Reiniciar</button>
+<p class="ds" id="fl"></p></div></div>
+</section>
+<section id="stats" hidden></section>
+<section id="hoje" hidden></section>
+<section id="semana" hidden></section>
+
+<section id="materias" hidden>
+<p class="note">Os tópicos abaixo seguem o edital anterior de cada concurso. Quando sair o edital novo, confira o anexo de conteúdo programático e ajuste.</p>
+<div class="grid2">
+<div class="card"><span class="tag P">PCERJ</span><b>Perito Criminal · Eng. Mecânica (FGV)</b>
+<ul><li><b>Português</b>: interpretação, gramática, coesão, pontuação</li>
+<li><b>Termodinâmica</b>: leis, propriedades, ciclos de potência e refrigeração</li>
+<li><b>Mecânica dos Fluidos</b>: estática, equações de conservação, escoamento em dutos, perda de carga</li>
+<li><b>Transmissão de Calor</b>: condução, convecção, radiação, trocadores</li>
+<li><b>Tubulações Industriais</b>: materiais, componentes, válvulas, dimensionamento</li>
+<li><b>Segurança e Higiene do Trabalho</b>: Normas Regulamentadoras do Ministério do Trabalho</li>
+<li><b>Demais conhecimentos gerais</b> (20 questões): conferir no edital novo</li></ul></div>
+<div class="card"><span class="tag C">CFO</span><b>Cadete Bombeiro Militar (UERJ)</b>
+<ul><li><b>Língua Portuguesa e Literatura</b></li><li><b>Matemática</b></li><li><b>Física</b></li><li><b>Química</b></li><li><b>Biologia</b></li><li><b>Geografia</b></li>
+<li><b>História e demais disciplinas</b>: conferir no Anexo II do edital novo</li>
+<li><b>Redação</b>: vale até 20 pontos</li></ul></div>
+</div>
+</section>
+
+<section id="cobradas" hidden>
+<h2>Peso de cada disciplina nas últimas provas</h2>
+<div class="card"><span class="tag P">PCERJ</span><b>Perito Criminal 2021 · 100 questões</b>
+<div class="bar"><span>Específicas</span><i style="width:100%"></i><span>50</span></div>
+<div class="bar"><span>Português</span><i style="width:60%"></i><span>30</span></div>
+<div class="bar"><span>Demais gerais</span><i style="width:40%"></i><span>20</span></div>
+<p class="ds">As 50 específicas cobriram Termodinâmica, Fluidos, Transmissão de Calor, Tubulações e Segurança do Trabalho.</p></div>
+<div class="card"><span class="tag C">CFO</span><b>CBMERJ 2026 · 80 questões + redação</b>
+<div class="bar C"><span>Biologia</span><i style="width:100%"></i><span>10</span></div>
+<div class="bar C"><span>Física</span><i style="width:100%"></i><span>10</span></div>
+<div class="bar C"><span>Geografia</span><i style="width:100%"></i><span>10</span></div>
+<div class="bar C"><span>Redação</span><i style="width:100%"></i><span>20 pts</span></div>
+<p class="ds">Português/Literatura, Matemática e Química também caem; a divisão exata delas e das demais disciplinas está no edital.</p></div>
+<div class="note">Contagem tema a tema não foi publicada pelas bancas, então este quadro mostra o peso por disciplina. Para o ranking de assuntos, baixe as provas e conte as questões por tópico:
+<a href="https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_rj_2021_-_perito_criminal_-_engenharia_mecanica_percriem_tipo_1.pdf" target="_blank" rel="noopener">prova PCERJ Eng. Mecânica 2021</a> ·
+<a href="https://www.cbmerj.rj.gov.br/wp-content/uploads/2025/12/Edital-CFO-2026.pdf" target="_blank" rel="noopener">edital CFO 2026</a>.
+O tempo do cronograma segue esse peso: Mecânica ocupa metade das horas do PCERJ e as ciências ficam equilibradas no CFO.</div>
+</section>
+
+<section id="alertas" hidden>
+<div class="card">
+<label for="modo">Carga diária</label>
+<select id="modo"><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option></select>
+<label for="ini">Início dos estudos</label>
+<input type="time" id="ini" value="08:00">
+<label for="rev">Lembrete de fechamento do dia</label>
+<input type="time" id="rev" value="21:00">
+</div>
+<div class="card">
+<b>Notificações</b>
+<p class="ds">Você recebe um aviso 5 minutos antes de cada bloco, no horário de início e no fechamento do dia, se houver bloco sem marcar. O navegador só dispara os avisos com esta página aberta (pode ficar em segundo plano ou instalada como app no celular).</p>
+<button class="btn" id="perm">Ativar notificações</button><button class="btn o" id="teste">Testar aviso</button>
+<p id="stt" class="ds"></p>
+</div>
+</section>
+</main></div>
+
+<script>
+const S={
+ter:["Termodinâmica","Leis, propriedades, ciclos de potência e refrigeração","P"],
+flu:["Mecânica dos Fluidos","Estática, conservação, escoamento e perda de carga","P"],
+cal:["Transmissão de Calor","Condução, convecção, radiação e trocadores","P"],
+tub:["Tubulações Industriais","Materiais, componentes, válvulas e dimensionamento","P"],
+sst:["Segurança do Trabalho","Normas Regulamentadoras e higiene ocupacional","P"],
+ger:["Conhecimentos gerais PCERJ","Disciplinas gerais do edital, além do Português","P"],
+por:["Português e Literatura","Interpretação, gramática e literatura (serve aos dois concursos)","X"],
+mat:["Matemática","Álgebra, funções, geometria, probabilidade","C"],
+fis:["Física","Mecânica, termologia, eletricidade, ondas","C"],
+qui:["Química","Química geral, físico-química e orgânica","C"],
+bio:["Biologia","Citologia, genética, ecologia, fisiologia","C"],
+geo:["Geografia","Brasil, geopolítica, meio ambiente, cartografia","C"],
+his:["História e demais disciplinas","Conferir no edital do CFO","C"],
+red:["Redação","Um texto por vez, com correção pelo roteiro de 20 pontos","C"],
+qte:["Questões de Mecânica","Resolver questões FGV de Termo, Fluidos, Calor e Tubulações","P"],
+qcf:["Questões do CFO","Provas anteriores da UERJ por disciplina","C"],
+sim:["Simulado","Prova inteira, com cronômetro e sem consulta","S"],
+cor:["Correção do simulado","Caderno de erros: causa, assunto e regra para não repetir","S"],
+rev:["Revisão semanal","Resumos, fórmulas e caderno de erros","S"]};
+// 6 blocos por dia; 4h usa os 4 primeiros, 5h usa 5, 6h usa todos
+const PLAN={
+1:["ter","mat","por","bio","geo","qte"],
+2:["flu","fis","qui","his","por","qte"],
+3:["cal","mat","bio","por","geo","red"],
+4:["tub","fis","qui","geo","his","qcf"],
+5:["sst","ter","bio","por","ger","red"],
+6:["sim","sim","cor","cor","rev","qcf"],
+0:["rev","rev","flu","fis","cal","red"]};
+const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const BL=60,BR=10;
+const $=id=>document.getElementById(id);
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let modo=+ld("modo","6"),ini=ld("ini","08:00"),rev=ld("rev","21:00");
+const mm=t=>{const[a,b]=t.split(":");return +a*60+ +b};
+const hh=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const dkey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function blocos(dia){return PLAN[dia].slice(0,modo).map((k,i)=>{const s=mm(ini)+i*(BL+BR);return{k,i,s,e:s+BL}})}
+function feitos(){try{return JSON.parse(ld("ok:"+dkey(),"[]"))}catch(e){return[]}}
+let vd=new Date().getDay();
+function progresso(){renderPainel()}
+function renderHoje(){
+ const hoje=new Date().getDay(),n=new Date(),agora=n.getHours()*60+n.getMinutes(),ok=feitos(),eh=vd===hoje;
+  let h='<div class="chips">'+[1,2,3,4,5,6,0].map(d=>`<button class="chip${d===vd?" on":""}" data-d="${d}">${DIAS[d].slice(0,3)}${d===hoje?" •":""}</button>`).join("")+"</div>";
+ h+=`<h2>${DIAS[vd]}${eh?"":" · só visualização"}</h2>`;
+ blocos(vd).forEach(b=>{const m=S[b.k],now=eh&&agora>=b.s&&agora<b.e,d=eh&&ok.includes(b.i);
+  h+=`<div class="blk ${m[2]}${now?" now":""}${d?" done":""}"><div class="tm">${hh(b.s)}<small>até ${hh(b.e)}</small></div><div><div class="nm">${m[0]}${now?" · agora":""}</div><div class="ds">${m[1]}</div></div><input type="checkbox" aria-label="Concluído: ${m[0]}" data-i="${b.i}" ${d?"checked":""} ${eh?"":"disabled"}></div>`});
+ $("hoje").innerHTML=h;
+ $("hoje").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{vd=+c.dataset.d;renderHoje()});
+ $("hoje").querySelectorAll("input").forEach(c=>c.onchange=()=>{let o=feitos();const i=+c.dataset.i;o=c.checked?[...new Set([...o,i])]:o.filter(x=>x!==i);sv("ok:"+dkey(),JSON.stringify(o));renderHoje()});
+ progresso();
+}
+function renderSemana(){
+ const hoje=new Date().getDay(),ordem=[1,2,3,4,5,6,0];
+ let h=`<div class="wk"><table><tr><th>Bloco</th>${ordem.map(d=>`<th class="${d===hoje?"hoje":""}">${DIAS[d]}</th>`).join("")}</tr>`;
+ for(let i=0;i<modo;i++){const s=mm(ini)+i*(BL+BR);
+  h+=`<tr><th>${hh(s)}</th>${ordem.map(d=>{const m=S[PLAN[d][i]];return`<td class="${m[2]} ${d===hoje?"hoje":""}">${m[0]}</td>`}).join("")}</tr>`}
+ h+=`</table></div><p class="note">Azul: PCERJ · Vermelho: CFO · Cinza: serve aos dois · Âmbar: simulado e revisão. Intervalo de ${BR} minutos entre blocos de ${BL}. Sábado fecha a semana com simulado e correção; domingo revisa os erros.</p>`;
+ $("semana").innerHTML=h;
+}
+// notificações
+function aviso(t,c){const b=$("banner");b.textContent=t+" — "+c;b.style.display="block";setTimeout(()=>b.style.display="none",20000);
+ if("Notification" in window&&Notification.permission==="granted"){try{new Notification(t,{body:c,tag:t+c})}catch(e){}}}
+function jaAvisou(k){const a=ld("av:"+dkey(),"");if(a.split("|").includes(k))return true;sv("av:"+dkey(),a+"|"+k);return false}
+function tick(){
+ const n=new Date(),a=n.getHours()*60+n.getMinutes(),dia=n.getDay(),ok=feitos();
+ blocos(dia).forEach(b=>{
+  if(a===b.s-5&&!jaAvisou("p"+b.i))aviso("Em 5 minutos",S[b.k][0]);
+  if(a===b.s&&!jaAvisou("s"+b.i))aviso("Hora de estudar",S[b.k][0]+" · "+hh(b.s)+" às "+hh(b.e));});
+ if(a===mm(rev)&&!jaAvisou("f")){const f=blocos(dia).filter(b=>!ok.includes(b.i));
+  aviso("Fechamento do dia",f.length?`Faltam ${f.length} bloco(s). Marque o que concluiu ou reponha amanhã.`:"Todos os blocos de hoje estão concluídos.")}
+ renderHoje();
+}
+function status(){$("stt").textContent=!("Notification" in window)?"Este navegador não suporta notificações; os avisos aparecem na faixa no topo da página.":Notification.permission==="granted"?"Notificações ativas.":Notification.permission==="denied"?"Notificações bloqueadas no navegador. Libere nas configurações do site.":"Ainda não ativadas."}
+$("perm").onclick=()=>{if("Notification" in window)Notification.requestPermission().then(status)};
+$("teste").onclick=()=>aviso("Teste","As notificações estão funcionando.");
+$("modo").value=modo;$("ini").value=ini;$("rev").value=rev;
+$("modo").onchange=e=>{modo=+e.target.value;sv("modo",modo);renderHoje();renderSemana()};
+$("ini").onchange=e=>{ini=e.target.value||"08:00";sv("ini",ini);renderHoje();renderSemana()};
+$("rev").onchange=e=>{rev=e.target.value||"21:00";sv("rev",rev)};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+ document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==b.dataset.t)});
+
+const dk=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const okDe=d=>{try{return JSON.parse(ld("ok:"+dk(d),"[]"))}catch(e){return[]}};
+const ultimos=n=>[...Array(n)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(n-1-i));return d});
+const COR={P:"pc",C:"cb",X:"cm",S:"sm"};
+let sig="";
+function chart(){const mx=6;return'<div class="chart">'+ultimos(7).map((d,i)=>{const c=okDe(d).length;return`<div class="col${i===6?" hj":""}"><em>${c}h</em><i style="--h:${Math.min(c/mx,1)*100*.62}%"></i>${DIAS[d.getDay()].slice(0,3)}</div>`}).join("")+"</div>"}
+function seq(){let t=0;for(let i=0;i<60;i++){const d=new Date();d.setDate(d.getDate()-i);if(okDe(d).length)t++;else if(i>0)break}return t}
+function renderPainel(){
+ const n=new Date(),a=n.getHours()*60+n.getMinutes(),bl=blocos(n.getDay()),ok=feitos().filter(i=>i<bl.length);
+ const at=bl.find(b=>a>=b.s&&a<b.e),px=bl.find(b=>b.s>a),sem=ultimos(7).reduce((t,d)=>t+okDe(d).length,0),meta=modo*6;
+ const g=sig=[n.getDate(),ok.length,at&&at.i,px&&px.i,modo,sem].join("|");
+ if($("painel").dataset.s===g)return;$("painel").dataset.s=g;
+ const C=2*Math.PI*52,p=bl.length?ok.length/bl.length:0,alvo=at?at.e:px?px.s:0,sb=x=>S[x.k];
+ const card=at?`<span class="tag">agora</span><b>${sb(at)[0]}</b><small>termina às ${hh(at.e)}</small><div class="cd" data-a="${alvo}">--:--</div>`
+  :px?`<span class="tag">próximo bloco</span><b>${sb(px)[0]}</b><small>começa às ${hh(px.s)}</small><div class="cd" data-a="${alvo}">--:--</div>`
+  :`<b>Blocos de hoje encerrados</b><small>Feche o dia revisando o caderno de erros.</small>`;
+ const h=n.getHours(),sd=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+ $("painel").innerHTML=`<h1>${sd}</h1><p class="sub">${n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})} · ${modo}h planejadas</p>
+ <div class="top"><div class="pring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="fg" id="pr" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><div><b>${ok.length}/${bl.length}</b><small>blocos hoje</small></div></div><div class="now-card">${card}</div></div>
+ <div class="stats"><div class="stat"><b>${sem}h</b><span>estudadas em 7 dias</span></div><div class="stat"><b>${Math.round(sem/meta*100)}%</b><span>da meta semanal (${meta}h)</span></div><div class="stat"><b>${seq()}</b><span>dias seguidos</span></div><div class="stat"><b>${Math.round(+ld("foc:"+dk(n),"0"))}min</b><span>de foco hoje</span></div></div>
+ <h2>Últimos 7 dias</h2>${chart()}`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=$("pr");if(r)r.style.strokeDashoffset=C*(1-p)}));
+ sec();
+}
+function renderStats(){
+ const cnt={};ultimos(7).forEach(d=>okDe(d).forEach(i=>{const k=PLAN[d.getDay()][i];cnt[k]=(cnt[k]||0)+1}));
+ const l=Object.entries(cnt).sort((a,b)=>b[1]-a[1]),mx=l.length?l[0][1]:1;
+ const foc=ultimos(7).reduce((t,d)=>t+ +ld("foc:"+dk(d),"0"),0);
+ $("stats").innerHTML=`<h2>Estatísticas · 7 dias</h2><div class="stats"><div class="stat"><b>${l.reduce((t,x)=>t+x[1],0)}h</b><span>blocos concluídos</span></div><div class="stat"><b>${Math.round(foc)}min</b><span>em sessões de foco</span></div><div class="stat"><b>${seq()}</b><span>dias seguidos</span></div></div>${chart()}
+ <h2>Horas por matéria</h2><div class="card">${l.length?l.map(([k,v])=>`<div class="bar"><span>${S[k][0]}</span><i style="width:${v/mx*100}%;background:var(--${COR[S[k][2]]})"></i><span>${v}h</span></div>`).join(""):'<p class="ds">Marque blocos como concluídos na aba Hoje e eles aparecem aqui.</p>'}</div>`;
+}
+// timer de foco
+let pre=[50,10],T={f:"foco",rest:3000,dur:3000,run:false,end:0};
+const FC=2*Math.PI*54;$("fr").style.strokeDasharray=FC;
+function fmt(x){return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+function pintaFoco(){$("ft").textContent=fmt(T.rest);$("ff").textContent=T.f==="foco"?"foco":"pausa";$("fr").style.strokeDashoffset=FC*(1-T.rest/T.dur);$("fr").parentNode.parentNode.classList.toggle("pausa",T.f==="pausa");$("fgo").textContent=T.run?"Pausar":"Iniciar";document.title=T.run?fmt(T.rest)+" · "+T.f:"Cronograma · Perito PCERJ + CFO CBMERJ";
+ $("fl").textContent="Foco hoje: "+Math.round(+ld("foc:"+dkey(),"0"))+" min"}
+function fimFase(){T.run=false;
+ if(T.f==="foco"){const m=T.dur/60;sv("foc:"+dkey(),(+ld("foc:"+dkey(),"0")+m));
+  const n=new Date(),a=n.getHours()*60+n.getMinutes(),at=blocos(n.getDay()).find(b=>a>=b.s-10&&a<b.e);
+  if(at){const o=[...new Set([...feitos(),at.i])];sv("ok:"+dkey(),JSON.stringify(o));renderHoje()}
+  aviso("Foco concluído","Faça a pausa de "+pre[1]+" min.");T.f="pausa";T.dur=pre[1]*60}
+ else{aviso("Pausa encerrada","Hora de voltar ao foco.");T.f="foco";T.dur=pre[0]*60}
+ T.rest=T.dur;if(T.f==="pausa"){T.run=true;T.end=Date.now()+T.dur*1000}pintaFoco()}
+function sec(){
+ if(T.run){T.rest=Math.max(0,Math.round((T.end-Date.now())/1000));pintaFoco();if(T.rest===0)fimFase()}
+ const c=document.querySelector(".cd");if(c){const n=new Date(),x=c.dataset.a*60-(n.getHours()*3600+n.getMinutes()*60+n.getSeconds());c.textContent=x>0?(x>=3600?Math.floor(x/3600)+"h ":"")+fmt(x%3600):"00:00";if(x<=-1)renderPainel.force=1}
+}
+$("fgo").onclick=()=>{if(T.run){T.run=false}else{T.run=true;T.end=Date.now()+T.rest*1000}pintaFoco()};
+$("frs").onclick=()=>{T={f:"foco",rest:pre[0]*60,dur:pre[0]*60,run:false,end:0};pintaFoco()};
+document.querySelectorAll(".chip[data-p]").forEach(c=>c.onclick=()=>{document.querySelectorAll(".chip[data-p]").forEach(x=>x.classList.toggle("on",x===c));pre=c.dataset.p.split(",").map(Number);$("frs").click()});
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.t==="stats")renderStats();if(b.dataset.t==="painel"){$("painel").dataset.s="";renderPainel()}if(b.dataset.t==="foco")pintaFoco()}));
+renderHoje();renderSemana();status();renderStats();pintaFoco();setInterval(tick,20000);setInterval(sec,1000);
+</script>
+</body>
+</html>
